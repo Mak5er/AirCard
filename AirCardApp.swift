@@ -2497,7 +2497,7 @@ struct ContentView: View {
                     HStack(spacing: 3) {
                         Image(systemName: "globe")
                             .font(.system(size: 11))
-                        Text(LocalizationManager.shared.isChinese ? "中文" : "EN")
+                        Text(LocalizationManager.shared.shortLanguageBadge)
                             .font(.system(size: 10, weight: .semibold))
                     }
                     .foregroundColor(.secondary)
@@ -3223,7 +3223,7 @@ struct ContentView: View {
                         // Per-key framing controls
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
-                                Label(l10n("Key \(selDigit) Framing", "按键 \(selDigit) 画框"), systemImage: "crop")
+                                Label(l10n("Key %@ Framing", selDigit), systemImage: "crop")
                                     .font(.subheadline)
                                     .fontWeight(.bold)
                                     .foregroundColor(.purple)

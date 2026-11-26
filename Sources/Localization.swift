@@ -36,6 +36,10 @@ public final class LocalizationManager: ObservableObject {
     @Published public private(set) var currentLanguage: AppLanguage = .system
     @Published public private(set) var isChinese: Bool = false
 
+    public var shortLanguageBadge: String {
+        isChinese ? "中文" : "EN"
+    }
+
     private init() {
         let stored = UserDefaults.standard.string(forKey: storageKey) ?? AppLanguage.system.rawValue
         let lang = AppLanguage(rawValue: stored) ?? .system
@@ -281,6 +285,7 @@ public final class LocalizationManager: ObservableObject {
         "Choose Poster...": "选择海报...",
         "Clear Poster": "清除海报",
         "Framing & Crop": "取景与裁剪",
+        "Key %@ Framing": "按键 %@ 画框",
         "Horizontal Position": "水平位置",
         "Vertical Position": "垂直位置",
         "Zoom Scale": "缩放比例",

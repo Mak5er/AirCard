@@ -13,14 +13,14 @@ struct WalletDiagnosticsView: View {
         let matched = vm.currentVerifiedCardIDs.count
         let hidden = max(0, vm.cards.count - matched)
         if vm.isScanningCards {
-            return l10n("Scanning iPhone Wallet…", "正在扫描 iPhone 钱包…")
+            return l10n("Scanning iPhone Wallet…")
         }
         if matched > 0 {
             return hidden > 0
-                ? l10n("\(matched) card(s) verified · \(hidden) hidden", "\(matched) 张卡片已验证 · \(hidden) 张隐藏")
-                : l10n("\(matched) card(s) verified", "\(matched) 张卡片已验证")
+                ? l10n("%d card(s) verified · %d hidden", matched, hidden)
+                : l10n("%d card(s) verified", matched)
         }
-        return l10n("No cards detected. Tap 'Scan Cards' to begin.", "未检测到卡片。点击“扫描卡片”开始。")
+        return l10n("No cards detected. Tap 'Scan Cards' to begin.")
     }
 
     var body: some View {
@@ -39,13 +39,13 @@ struct WalletDiagnosticsView: View {
 
                 Spacer()
 
-                Button(vm.isReadingWalletCache ? l10n("Reading…", "正在读取…") : l10n("Read Cache", "读取缓存")) {
+                Button(vm.isReadingWalletCache ? l10n("Reading…") : l10n("Read Cache")) {
                     vm.refreshWalletCatalog()
                 }
                 .disabled(vm.isReadingWalletCache || vm.device?.connected != true)
-                .help(l10n("Read this Mac's Wallet cache", "读取此 Mac 的钱包缓存"))
+                .help(l10n("Read this Mac's Wallet cache"))
 
-                Button(l10n("Reconnect", "重新连接")) {
+                Button(l10n("Reconnect")) {
                     vm.checkDevice()
                 }
                 .disabled(vm.isCheckingDevice || vm.isFlashing)
@@ -62,24 +62,24 @@ struct WalletDiagnosticsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
                         if let date = vm.walletCatalog.cacheUpdatedAt {
-                            Text(l10n("Cache date: \(date.prefix(10))", "缓存日期: \(date.prefix(10))"))
+                            Text(l10n("Cache date: %@", String(date.prefix(10))))
                                 .foregroundStyle(.secondary)
                         }
                         ForEach(vm.walletCatalog.warnings, id: \.self) { warning in
                             Label(warning.localized, systemImage: "info.circle")
                         }
                         if vm.walletCatalog.paymentStatus == "matched" && !vm.pendingPaymentCards.isEmpty {
-                            Text(l10n("Pending Payment Cards (\(vm.pendingPaymentCards.count)):", "待验证支付卡 (\(vm.pendingPaymentCards.count)):"))
+                            Text(l10n("Pending Payment Cards (%d):", vm.pendingPaymentCards.count))
                                 .fontWeight(.semibold)
                             ForEach(vm.pendingPaymentCards) { card in pendingRow(card) }
                         }
                         if !vm.pendingMembershipCards.isEmpty {
-                            Text(l10n("Pending Passes / Memberships (\(vm.pendingMembershipCards.count)):", "待验证凭证 / 会员卡 (\(vm.pendingMembershipCards.count)):"))
+                            Text(l10n("Pending Passes / Memberships (%d):", vm.pendingMembershipCards.count))
                                 .fontWeight(.semibold)
                             ForEach(vm.pendingMembershipCards) { card in pendingRow(card) }
                         }
                         if vm.pendingPaymentCards.isEmpty && vm.pendingMembershipCards.isEmpty {
-                            Text(l10n("All cached cards on this Mac have been verified.", "此 Mac 上的所有缓存卡片均已验证。"))
+                            Text(l10n("All cached cards on this Mac have been verified."))
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -89,7 +89,7 @@ struct WalletDiagnosticsView: View {
                 }
                 .frame(maxHeight: 160)
             } label: {
-                Text(pendingCount > 0 ? l10n("Check missing cards (\(pendingCount))", "查看未检测到的卡片 (\(pendingCount))") : l10n("Check missing cards", "查看未检测到的卡片"))
+                Text(pendingCount > 0 ? l10n("Check missing cards (%d)", pendingCount) : l10n("Check missing cards"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -106,7 +106,7 @@ struct WalletDiagnosticsView: View {
             Text("…" + card.id.suffix(6))
                 .font(.system(.caption2, design: .monospaced)).foregroundStyle(.secondary)
             Spacer()
-            Text(l10n("Not verified", "未验证")).foregroundStyle(.secondary)
+            Text(l10n("Not verified")).foregroundStyle(.secondary)
         }
     }
 }
