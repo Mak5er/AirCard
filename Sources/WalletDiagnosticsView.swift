@@ -2,6 +2,7 @@ import SwiftUI
 
 struct WalletDiagnosticsView: View {
     @ObservedObject var vm: AppViewModel
+    @ObservedObject private var l10nManager = LocalizationManager.shared
     @State private var expanded = false
 
     private var pendingCount: Int {
@@ -12,12 +13,14 @@ struct WalletDiagnosticsView: View {
         let matched = vm.currentVerifiedCardIDs.count
         let hidden = max(0, vm.cards.count - matched)
         if vm.isScanningCards {
-            return "Scanning iPhone Wallet…"
+            return l10n("Scanning iPhone Wallet…")
         }
         if matched > 0 {
-            return hidden > 0 ? "\(matched) card(s) verified · \(hidden) hidden" : "\(matched) card(s) verified"
+            return hidden > 0
+                ? l10n("%d card(s) verified · %d hidden", matched, hidden)
+                : l10n("%d card(s) verified", matched)
         }
-        return "No cards detected. Tap 'Scan Cards' to begin."
+        return l10n("No cards detected. Tap 'Scan Cards' to begin.")
     }
 
     var body: some View {
@@ -36,20 +39,20 @@ struct WalletDiagnosticsView: View {
 
                 Spacer()
 
-                Button(vm.isReadingWalletCache ? "Reading…" : "Read Cache") {
+                Button(vm.isReadingWalletCache ? l10n("Reading…") : l10n("Read Cache")) {
                     vm.refreshWalletCatalog()
                 }
                 .disabled(vm.isReadingWalletCache || vm.device?.connected != true)
-                .help("Read this Mac's Wallet cache")
+                .help(l10n("Read this Mac's Wallet cache"))
 
-                Button("Reconnect") {
+                Button(l10n("Reconnect")) {
                     vm.checkDevice()
                 }
                 .disabled(vm.isCheckingDevice || vm.isFlashing)
             }
 
             if vm.isScanningCards && !vm.scannerMessage.isEmpty {
-                Text(vm.scannerMessage)
+                Text(vm.scannerMessage.localized)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -59,24 +62,24 @@ struct WalletDiagnosticsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
                         if let date = vm.walletCatalog.cacheUpdatedAt {
-                            Text("Cache date: \(date.prefix(10))")
+                            Text(l10n("Cache date: %@", String(date.prefix(10))))
                                 .foregroundStyle(.secondary)
                         }
                         ForEach(vm.walletCatalog.warnings, id: \.self) { warning in
-                            Label(warning, systemImage: "info.circle")
+                            Label(warning.localized, systemImage: "info.circle")
                         }
                         if vm.walletCatalog.paymentStatus == "matched" && !vm.pendingPaymentCards.isEmpty {
-                            Text("Pending Payment Cards (\(vm.pendingPaymentCards.count)):")
+                            Text(l10n("Pending Payment Cards (%d):", vm.pendingPaymentCards.count))
                                 .fontWeight(.semibold)
                             ForEach(vm.pendingPaymentCards) { card in pendingRow(card) }
                         }
                         if !vm.pendingMembershipCards.isEmpty {
-                            Text("Pending Passes / Memberships (\(vm.pendingMembershipCards.count)):")
+                            Text(l10n("Pending Passes / Memberships (%d):", vm.pendingMembershipCards.count))
                                 .fontWeight(.semibold)
                             ForEach(vm.pendingMembershipCards) { card in pendingRow(card) }
                         }
                         if vm.pendingPaymentCards.isEmpty && vm.pendingMembershipCards.isEmpty {
-                            Text("All cached cards on this Mac have been verified.")
+                            Text(l10n("All cached cards on this Mac have been verified."))
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -86,7 +89,7 @@ struct WalletDiagnosticsView: View {
                 }
                 .frame(maxHeight: 160)
             } label: {
-                Text(pendingCount > 0 ? "Check missing cards (\(pendingCount))" : "Check missing cards")
+                Text(pendingCount > 0 ? l10n("Check missing cards (%d)", pendingCount) : l10n("Check missing cards"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -103,7 +106,7 @@ struct WalletDiagnosticsView: View {
             Text("…" + card.id.suffix(6))
                 .font(.system(.caption2, design: .monospaced)).foregroundStyle(.secondary)
             Spacer()
-            Text("Not verified").foregroundStyle(.secondary)
+            Text(l10n("Not verified")).foregroundStyle(.secondary)
         }
     }
 }
