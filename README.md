@@ -76,7 +76,7 @@ Wallet setup, detailed troubleshooting, multi-card workflows, theme creation, co
 
 ## How to Customize Apple Wallet Cards
 1. Connect your iPhone to your Mac via USB cable and ensure it is unlocked and trusted.
-2. In AirCard, stay on the **Wallet Cards** tab and click **Scan Cards**.
+2. In AirCard, stay on the **Apple Wallet** tab and click **Scan Cards**.
 3. On your iPhone:
    - **Double-click the Side (Power) button** to open Apple Pay.
    - Authenticate with **Face ID**.
@@ -109,6 +109,7 @@ through the live-ID-matched device cache, are shown or eligible to flash; saved
 records only restore their skin after revalidation.
 Cache counts are not the phone's total, and phone Wallet order is not synchronized. See
 [card identification and diagnostics](docs/wallet-discovery.md).
+
 ### If scanning finds no cards
 
 The scanner uses the iPhone's unified log service, including Info/Debug events.
@@ -129,10 +130,10 @@ for the verified environment and remaining coverage.
 ---
 
 ## How to Apply Lockscreen Passcode Themes (.passthm)
-1. Switch to the **Passcode Themes** tab at the top of AirCard.
+1. Switch to the **Passcode (.passthm)** tab at the top of AirCard.
 2. Drag & drop any `.passthm` file into the app (or click **Choose .passthm File**).
 3. AirCard will inspect the theme and display an interactive preview on the numeric keypad (0–9, *, #).
-4. Click **Apply Passcode Theme**.
+4. Click **Flash Passcode Theme**.
 5. Restart your iPhone to reload the lock screen cache and see your custom passcode buttons!
 
 > [!TIP]
